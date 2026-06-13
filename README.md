@@ -38,6 +38,18 @@ Le PDF est généré dans `main.pdf`. C'est tout. 🎉
 latexmk -pdf main.tex
 ```
 
+### Alternative ultra-simple : Tectonic (sans sudo)
+
+Si vous ne voulez rien installer dans le système, [Tectonic](https://tectonic-typst.dev/)
+est un moteur LaTeX autonome qui télécharge tout seul les paquets nécessaires :
+
+```sh
+brew install tectonic   # macOS  (Linux : voir le site officiel)
+tectonic main.tex        # génère main.pdf
+```
+
+Le template est compatible avec **pdfLaTeX** comme avec **XeLaTeX / LuaLaTeX / Tectonic**.
+
 ---
 
 ## ✏️ Personnaliser votre rapport
