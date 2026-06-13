@@ -1,0 +1,114 @@
+% =====================================================================
+%  Template de rapport de stage — LaTeX
+%  Università di Corsica Pasquale Paoli
+% ---------------------------------------------------------------------
+%  Compilation :  make            (ou)  latexmk -pdf main.tex
+%  À personnaliser :  config.tex  +  les fichiers de Includes/
+% =====================================================================
+\documentclass[12pt,a4paper]{report}
+
+% --- Encodage & langue ------------------------------------------------
+% Compatible pdfLaTeX (chaîne par défaut) ET XeLaTeX/LuaLaTeX/Tectonic.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}   % Unicode natif (XeLaTeX / LuaLaTeX)
+\fi
+\usepackage[french]{babel}
+
+% --- Mise en page -----------------------------------------------------
+\usepackage{geometry}
+\geometry{a4paper, left=20mm, right=20mm, headheight=2cm,
+          top=3cm, bottom=3cm, footskip=1.5cm}
+
+% --- Graphismes & couleurs --------------------------------------------
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, shapes, arrows}
+
+% --- En-têtes / titres ------------------------------------------------
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{listings}
+
+% --- Liens ------------------------------------------------------------
+\usepackage{hyperref}
+
+% --- Configuration utilisateur (toutes vos infos) ---------------------
+\input{config.tex}
+
+% --- Liens cliquables, colorés avec la couleur d'accent ---------------
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  filecolor=accent,
+  urlcolor=accent,
+  citecolor=accent,
+  pdftitle={\reportTitle},
+  pdfauthor={\studentName},
+}
+
+% --- Placeholder de logo (dessiné, aucun fichier requis) --------------
+% Utilisé tant que vous n'avez pas fourni de vrai logo d'entreprise.
+\newcommand{\placeholderLogo}[1]{%
+  \begin{tikzpicture}
+    \draw[accent, dashed, line width=0.6pt, rounded corners=4pt]
+      (0,0) rectangle (3.2,1.6);
+    \node[align=center, text=accent!80] at (1.6,0.8) {\footnotesize #1};
+  \end{tikzpicture}%
+}
+
+% --- Page blanche (utilitaire optionnel) ------------------------------
+\newcommand{\EmptyPage}{\newpage\null\thispagestyle{empty}\addtocounter{page}{-1}\newpage}
+
+% --- En-tête et pied de page ------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\raisebox{-0.3cm}{\includegraphics[height=1.1cm]{\universityLogo}}}
+\fancyhead[C]{\small \reportKind\ --- \internshipDuration}
+\fancyhead[R]{\small \studentName}
+\fancyfoot[L]{\small \companyName}
+\fancyfoot[C]{\thepage}
+\fancyfoot[R]{\small \reportTitle}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{\pagestyle{fancy}}
+
+\begin{document}
+
+% =====================================================================
+%  PAGE DE GARDE
+% =====================================================================
+\input{Includes/pageGarde}
+
+% =====================================================================
+%  PAGES LIMINAIRES
+% =====================================================================
+\include{Includes/nonPlagiat}
+\include{Includes/noteLecture}
+\include{Includes/remerciements}
+\include{Includes/synthese}
+
+% --- Table des matières -----------------------------------------------
+\tableofcontents
+
+% =====================================================================
+%  CORPS DU RAPPORT
+% =====================================================================
+\include{Includes/introduction}
+\include{Includes/contexte}
+\include{Includes/realisation}
+\include{Includes/bilan}
+\include{Includes/conclusion}
+
+% =====================================================================
+%  ANNEXES
+% =====================================================================
+\listoffigures
+\include{Includes/webographie}
+
+\end{document}

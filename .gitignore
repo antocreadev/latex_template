@@ -1,0 +1,29 @@
+# --- Sorties LaTeX ---
+*.pdf
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb
+*.idx
+*.ilg
+*.ind
+*.xdv
+
+# Garder un éventuel PDF d'exemple : décommentez si besoin
+# !exemple.pdf
+
+# --- Système ---
+.DS_Store
+Thumbs.db
