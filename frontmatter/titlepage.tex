@@ -1,0 +1,53 @@
+% =====================================================================
+%  frontmatter/titlepage.tex — Page de titre
+%  (générée depuis config/settings.tex ; rien à modifier ici)
+% =====================================================================
+\begin{titlepage}
+  \centering
+  \singlespacing
+  \thispagestyle{empty}
+
+  % --- Université + logo ---
+  {\large\scshape \DocUniversity\par}
+  {\normalsize \DocFaculty\par}
+  \vspace{0.4cm}
+  \IfFileExists{\DocLogo}{\includegraphics[height=2.0cm]{\DocLogo}\par}{}
+
+  \vspace{0.9cm}
+  \textcolor{accent}{\rule{\linewidth}{1pt}}\par
+  \vspace{0.5cm}
+  {\huge\bfseries \DocTitle\par}
+  \vspace{0.4cm}
+  {\Large\itshape \DocSubtitle\par}
+  \vspace{0.5cm}
+  \textcolor{accent}{\rule{\linewidth}{1pt}}\par
+
+  \vspace{1.0cm}
+  {\large \lang{présentée par}{by}\par}
+  \vspace{0.25cm}
+  {\LARGE\bfseries \DocAuthor\par}
+
+  \vspace{0.9cm}
+  {\normalsize
+    \lang{%
+      \DocType\ — en vue de l'obtention du grade de\\ \emph{\DocDegree}\\
+      Spécialité : \DocField}{%
+      \DocType\ — submitted in partial fulfilment of the requirements\\
+      for the degree of \emph{\DocDegree}\\
+      Field: \DocField}\par}
+
+  \vfill
+
+  % --- Jury ---
+  {\normalsize\bfseries \lang{Soutenue le \DocDefenseDate\ devant le jury composé de :}%
+    {Defended on \DocDefenseDate\ before the committee:}\par}
+  \vspace{0.3cm}
+  {\small
+  \begin{tabular}{ll}
+    \DocJury
+  \end{tabular}\par}
+
+  \vspace{0.6cm}
+  {\normalsize \DocLab\par}
+\end{titlepage}
+\cleardoublepage

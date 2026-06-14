@@ -1,29 +1,61 @@
-# --- Sorties LaTeX ---
+# =====================================================================
+#  .gitignore
+# =====================================================================
+
+# --- Sorties / PDF compilé ---
 *.pdf
+!figures/**/*.pdf          # garder les figures PDF versionnées
+
+# --- Auxiliaires LaTeX (y compris dans les sous-dossiers) ---
 *.aux
 *.log
 *.out
 *.toc
 *.lof
 *.lot
+*.lol
+*.loa
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+*.synctex(busy)
+*.xdv
+
+# --- biblatex / biber ---
 *.bbl
-*.blg
 *.bcf
+*.blg
 *.run.xml
-*.nav
-*.snm
-*.vrb
+*-blx.bib
+
+# --- glossaries / bib2gls ---
+*.glo
+*.gls
+*.glg
+*.glstex
+*.acn
+*.acr
+*.alg
+*.ist
+*.xdy
+*.slo
+*.sls
+*.slg
+
+# --- index ---
 *.idx
 *.ilg
 *.ind
-*.xdv
 
-# Garder un éventuel PDF d'exemple : décommentez si besoin
-# !exemple.pdf
+# --- divers ---
+*.nav
+*.snm
+*.vrb
+*.bak
+*.~
+_build*.log
+build/
 
-# --- Système ---
+# --- système ---
 .DS_Store
 Thumbs.db

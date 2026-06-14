@@ -1,0 +1,27 @@
+{
+  "//": "LaTeX Workshop : latexmk lit .latexmkrc (LuaLaTeX + biber).",
+  "latex-workshop.latex.recipes": [
+    { "name": "latexmk (lualatex)", "tools": ["latexmk-lua"] },
+    { "name": "latexmk (pdflatex)", "tools": ["latexmk-pdf"] }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk-lua",
+      "command": "latexmk",
+      "args": ["-lualatex", "-interaction=nonstopmode", "-synctex=1", "-file-line-error", "%DOC%"]
+    },
+    {
+      "name": "latexmk-pdf",
+      "command": "latexmk",
+      "args": ["-pdf", "-interaction=nonstopmode", "-synctex=1", "-file-line-error", "%DOC%"]
+    }
+  ],
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.clean.subfolder.enabled": true,
+  "latex-workshop.formatting.latex": "latexindent",
+  "latex-workshop.linting.chktex.enabled": true,
+  "latex-workshop.linting.chktex.args.active": ["-q", "-n1", "-n8", "-n13", "-n17", "-n24", "-n26", "-n36"],
+  "files.associations": { "*.tex": "latex", "*.bib": "bibtex" },
+  "editor.wordWrap": "on"
+}

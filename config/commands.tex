@@ -1,0 +1,38 @@
+% =====================================================================
+%  config/commands.tex — Macros sémantiques & opérateurs mathématiques
+% ---------------------------------------------------------------------
+%  Ajoutez vos raccourcis ici pour garder un corps de texte propre.
+% =====================================================================
+
+% --- Ensembles de nombres --------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+% --- Opérateurs -------------------------------------------------------
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator{\E}{\mathbb{E}}      % espérance
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rang}
+
+% --- Délimiteurs appariés (mathtools) ---------------------------------
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\set}{\{}{\}}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+
+% --- Différentielle ---------------------------------------------------
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+% --- Texte ------------------------------------------------------------
+\newcommand{\code}[1]{\texttt{#1}}                 % bout de code en ligne
+\newcommand{\eg}{\lang{p.\,ex.}{e.g.}\xspace}
+\newcommand{\ie}{\lang{c.-à-d.}{i.e.}\xspace}
+% (xspace requis par \eg/\ie)
+\usepackage{xspace}

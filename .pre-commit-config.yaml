@@ -1,0 +1,25 @@
+# =====================================================================
+#  .pre-commit-config.yaml
+#  Installation :  pipx install pre-commit && pre-commit install
+# =====================================================================
+repos:
+  - repo: https://github.com/cmhughes/latexindent.pl.git
+    rev: V4.0.2
+    hooks:
+      - id: latexindent
+        args: [-l, .latexindent.yaml, -m, -s, -wd]
+
+  - repo: https://github.com/jonasbb/pre-commit-latex-hooks
+    rev: v1.4.3
+    hooks:
+      - id: cleveref-instead-of-ref
+      - id: ensure-labels-for-sections
+      - id: no-space-in-citation
+
+  - repo: local
+    hooks:
+      - id: chktex
+        name: chktex
+        entry: chktex -q -l .chktexrc
+        language: system
+        files: \.tex$

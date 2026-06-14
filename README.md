@@ -1,146 +1,184 @@
-# 📄 Template de rapport de stage — LaTeX
+# 🎓 Modèle académique LaTeX — *state of the art*
 
-Un template **LaTeX** propre, léger et prêt à l'emploi pour rédiger un rapport
-de stage à l'**Università di Corsica Pasquale Paoli** (ou n'importe quelle autre
-université — tout est paramétrable).
+Un modèle LaTeX **bilingue (FR/EN)**, rigoureux et prêt à l'emploi pour tout
+document académique exigeant — **thèse, mémoire, article long, monographie** —
+au niveau attendu par les meilleures écoles et universités.
 
-- ✅ **Installation en une commande** (macOS & Linux)
-- ✅ **Toutes vos infos au même endroit** : un seul fichier `config.tex`
-- ✅ **Page de garde automatique**, en-têtes/pieds de page, table des matières et table des figures
-- ✅ **Aucune image lourde requise** : logo entreprise dessiné en placeholder tant que vous n'avez pas le vôtre
-- ✅ `make` pour compiler, `make watch` pour la recompilation automatique
+Fondé sur les standards modernes : **KOMA-Script `scrbook`**, **biblatex + biber**,
+**glossaires**, **théorèmes**, typographie **Libertinus**, compilation
+**LuaLaTeX**, et un **système agentic** (Claude Code) intégré.
+
+---
+
+## ✨ Caractéristiques
+
+| Domaine | Choix *state of the art* |
+| ------- | ------------------------ |
+| **Classe** | KOMA-Script `scrbook` (aire de texte typographique, reliure `BCOR`, `scrlayer-scrpage`) |
+| **Moteur** | **LuaLaTeX** par défaut (Unicode, typographie française complète) ; pdfLaTeX/XeLaTeX supportés |
+| **Police** | **Libertinus** (texte + sans + mono + **math** assorti) — bascule `lmodern` en une ligne |
+| **Bibliographie** | **biblatex + biber**, style **alphabétique** `[Dup24]` — 6 styles prêts (IEEE, APA, auteur-année…) |
+| **Bilingue** | bascule FR/EN en une variable (`babel`, `csquotes`, légendes, théorèmes, titres des listes) |
+| **Glossaires** | `glossaries-extra` : acronymes, symboles, termes (méthode `noidx`, zéro dépendance ; bib2gls documenté) |
+| **Maths** | `mathtools`, théorèmes bilingues à compteur partagé (`thmtools`), `siunitx`, `cleveref` |
+| **Tableaux** | `booktabs` + `tabularray` |
+| **Structure** | front/main/back matter modulaire (faux-titre, page de titre + jury, résumés FR/EN, déclaration, colophon…) |
+| **Qualité** | `latexmk`, ChkTeX, `latexindent`, `pre-commit`, EditorConfig, CI GitHub Actions, VS Code |
+| **PDF** | métadonnées ; **PDF/A + balisage accessibilité** en option (`\DocumentMetadata`) |
+| **Agentic** | `CLAUDE.md` + 3 sous-agents + 3 commandes pour rédiger avec Claude Code |
 
 ---
 
 ## 🚀 Démarrage rapide
 
 ```sh
-# 1. Récupérer le template
 git clone https://github.com/antocreadev/latex_template.git
 cd latex_template
 
-# 2. Installer LaTeX et tout le nécessaire (demande votre mot de passe)
+# Installe LaTeX (macOS : Homebrew, AUCUN mot de passe ; Linux : apt/dnf/pacman)
 ./install.sh
 
-# 3. Compiler
+# Compile (LuaLaTeX + biber)
 make
 ```
 
-Le PDF est généré dans `main.pdf`. C'est tout. 🎉
+Le PDF est généré dans `main.pdf`. 🎉
 
-> L'installateur télécharge BasicTeX (macOS) ou les paquets TeX Live (Linux),
-> installe les dépendances du template, puis lance une **compilation de test**
-> pour vérifier que tout fonctionne.
-
-### Compilation manuelle (sans `make`)
-
-```sh
-latexmk -pdf main.tex
-```
-
-### Alternative ultra-simple : Tectonic (sans sudo)
-
-Si vous ne voulez rien installer dans le système, [Tectonic](https://tectonic-typst.dev/)
-est un moteur LaTeX autonome qui télécharge tout seul les paquets nécessaires :
-
-```sh
-brew install tectonic   # macOS  (Linux : voir le site officiel)
-tectonic main.tex        # génère main.pdf
-```
-
-Le template est compatible avec **pdfLaTeX** comme avec **XeLaTeX / LuaLaTeX / Tectonic**.
+> **macOS** : `install.sh` installe `texlive` + `biber` via Homebrew, **sans sudo**.
+> Compilation manuelle équivalente : `latexmk main.tex`.
 
 ---
 
-## ✏️ Personnaliser votre rapport
+## ✏️ Tout personnaliser : `config/settings.tex`
 
-Tout se passe dans **`config.tex`** : modifiez seulement les valeurs entre
-accolades.
-
-```tex
-\newcommand{\studentName}{Jean Dupont}
-\newcommand{\companyName}{ACME Corp}
-\newcommand{\internshipPeriod}{Du 1 avril au 30 mai 2026}
-% ...
-```
-
-Puis rédigez le contenu dans les fichiers du dossier `Includes/`.
-
-### Ajouter le logo de votre entreprise
-
-1. Déposez votre image dans `Includes/Images/` (ex. `logo-entreprise.png`).
-2. Dans `config.tex`, commentez la ligne du placeholder et décommentez celle-ci :
+Un **seul fichier** centralise vos réglages :
 
 ```tex
-\newcommand{\companyLogo}{\includegraphics[width=0.22\textwidth]{Includes/Images/logo-entreprise.png}}
+\newcommand{\TemplateLang}{french}        % french | english
+\newcommand{\TemplateFont}{libertinus}    % libertinus | lmodern
+\newcommand{\AccentColorHTML}{1F4E79}     % couleur d'accent
+
+\newcommand{\DocTitle}{...}
+\newcommand{\DocAuthor}{...}
+\newcommand{\DocDegree}{...}
+\newcommand{\DocJury}{...}                 % membres du jury
+% ... titre, université, dates, mots-clés FR/EN, licence ...
 ```
+
+Puis rédigez le contenu dans `chapters/`, `frontmatter/`, `backmatter/`.
 
 ---
 
-## 📁 Structure du projet
+## 📁 Structure
 
 ```
 latex_template/
-├── main.tex            # Document principal (assemble tout)
-├── config.tex          # ⚙️  VOS INFOS — à modifier en priorité
-├── install.sh          # Installateur LaTeX (macOS & Linux)
-├── Makefile            # make / make watch / make clean / make view
-├── README.md
-├── LICENSE
-└── Includes/
-    ├── Images/
-    │   └── logo-universite.png
-    ├── pageGarde.tex       # Page de garde (auto depuis config.tex)
-    ├── nonPlagiat.tex      # Engagement de non-plagiat
-    ├── noteLecture.tex     # Note de lecture
-    ├── remerciements.tex   # Remerciements
-    ├── synthese.tex        # Synthèse / résumé
-    ├── introduction.tex    # Introduction
-    ├── contexte.tex        # Contexte & cahier des charges
-    ├── realisation.tex     # Réalisation
-    ├── bilan.tex           # Bilan et critique
-    ├── conclusion.tex      # Conclusion
-    └── webographie.tex     # Webographie
+├── main.tex                  # Assemble le document (front/main/back matter)
+├── config/
+│   ├── settings.tex          # ⚙️  VOS RÉGLAGES (langue, police, métadonnées)
+│   ├── preamble.tex          # paquets (ordre maîtrisé)
+│   ├── commands.tex          # macros & opérateurs maths
+│   └── theorems.tex          # théorèmes bilingues
+├── frontmatter/              # titre, jury, résumés FR/EN, remerciements…
+├── chapters/                 # NN-slug.tex (un par chapitre) + _template.tex
+├── backmatter/               # annexes, colophon
+├── glossary/                 # acronymes, symboles, termes (+ glossary.bib)
+├── bib/
+│   ├── references.bib        # base bibliographique
+│   └── STYLES.md             # changer de style de citation
+├── figures/                  # images
+├── install.sh  Makefile  .latexmkrc
+├── .chktexrc  .editorconfig  .latexindent.yaml  .pre-commit-config.yaml
+├── .github/workflows/build.yml         # CI : compile + lint + word count
+├── .vscode/                            # réglages LaTeX Workshop
+├── CLAUDE.md                           # contexte agentic
+└── .claude/agents|commands/            # sous-agents & commandes Claude Code
 ```
 
-Pour **ajouter une section**, créez `Includes/ma-section.tex` puis ajoutez la
-ligne `\include{Includes/ma-section}` au bon endroit dans `main.tex`.
+Ajouter un chapitre : copiez `chapters/_template.tex`, puis ajoutez
+`\include{chapters/NN-slug}` dans `main.tex` (ou utilisez la commande
+`/newchapter`).
 
 ---
 
 ## 🛠️ Commandes `make`
 
-| Commande        | Effet                                            |
-| --------------- | ------------------------------------------------ |
-| `make`          | Compile `main.pdf`                               |
-| `make watch`    | Recompile automatiquement à chaque sauvegarde    |
-| `make view`     | Ouvre le PDF (macOS)                             |
-| `make clean`    | Supprime les fichiers temporaires                |
-| `make distclean`| Supprime aussi le PDF                            |
+| Commande | Effet |
+| -------- | ----- |
+| `make` | Compile `main.pdf` (LuaLaTeX) |
+| `make pdflatex` | Compile avec pdfLaTeX |
+| `make watch` | Recompilation automatique à chaque sauvegarde |
+| `make wordcount` | Nombre de mots du corps |
+| `make lint` | Analyse statique ChkTeX |
+| `make fmt` | Formate les `.tex` (latexindent) |
+| `make view` | Ouvre le PDF (macOS) |
+| `make clean` / `make distclean` | Nettoyage |
 
 ---
 
-## 💡 VS Code (optionnel)
+## 📚 Citations (biblatex)
 
-1. Installez l'extension **LaTeX Workshop**.
-2. Elle utilise `latexmk` (déjà installé par `install.sh`) : ouvrez `main.tex`,
-   la compilation se fait à la sauvegarde et l'aperçu PDF est intégré.
+Style par défaut : **alphabétique** (`[Dup24]`). Dans le texte :
+
+```tex
+\autocite{dupont:2024:deep}          % [Dup24]
+\textcite{knuth:1997:taocp}          % Knuth [Knu97]
+```
+
+Ajoutez vos références dans `bib/references.bib` (clé `auteur:année:motcourt`,
+champs `date=`, `journaltitle=`, `langid=`, `doi=`). Pour changer de style
+(IEEE, APA, auteur-année, Nature…), voir [`bib/STYLES.md`](bib/STYLES.md).
+
+## 🔤 Glossaire, acronymes, symboles
+
+```tex
+\gls{ml}            % « machine learning (ML) » puis « ML »
+\gls{sym:theta}     % symbole θ (et l'ajoute à la liste des symboles)
+```
+
+Définitions dans `glossary/`. Méthode par défaut sans aucun outil externe ;
+passage à **bib2gls** documenté dans [`glossary/README.md`](glossary/README.md).
+
+## 📐 Théorèmes bilingues
+
+```tex
+\begin{theorem}[Optimum global]\label{thm:x} ... \end{theorem}
+\begin{definition}[Convexité]\label{def:x} ... \end{definition}
+```
+
+Les libellés (Théorème/Theorem…) basculent selon `\TemplateLang`, avec un
+compteur partagé numéroté par chapitre.
 
 ---
 
-## ❓ Dépannage
+## 🤖 Système agentic (Claude Code)
 
-- **`latexmk: command not found`** → ouvrez un nouveau terminal, ou ajoutez TeX
-  au PATH : `export PATH="/Library/TeX/texbin:$PATH"` (macOS).
-- **Un paquet manque à la compilation** → installez-le :
-  `sudo tlmgr install <nom-du-paquet>` (macOS).
-- **Caractères accentués cassés** → vérifiez que vos fichiers sont enregistrés
-  en **UTF-8**.
+Le dépôt est prêt pour la rédaction assistée par [Claude Code](https://claude.com/claude-code) :
+
+- **`CLAUDE.md`** : contexte, commandes de build, conventions de rédaction.
+- **Sous-agents** (`.claude/agents/`) :
+  - `citation-checker` — audite citations et `references.bib` ;
+  - `latex-proofreader` — relecture typographique (lecture seule) ;
+  - `build-fixer` — compile et corrige les erreurs.
+- **Commandes** (`.claude/commands/`) : `/newchapter`, `/cite`, `/build`.
+
+---
+
+## ⚙️ Moteurs & remarques
+
+- **LuaLaTeX (défaut, recommandé)** : Unicode natif, fontspec/Libertinus,
+  typographie française complète (espaces fines avant `: ; ! ?`) et `cleveref`
+  pleinement fonctionnel.
+- **pdfLaTeX** (`make pdflatex`) : en français, `babel` rend `:` actif, ce qui
+  entre en conflit avec `cleveref` sur les labels contenant `:`. Le template
+  active donc `shorthands=off` sous pdfLaTeX (la compilation fonctionne ;
+  l'espacement fin avant la ponctuation haute doit être saisi manuellement).
+  **Pour le français, préférez LuaLaTeX.**
+- **PDF/A + accessibilité** : décommentez la ligne `\DocumentMetadata{...}` en
+  tête de `main.tex` (TeX Live ≥ 2024, LuaLaTeX recommandé).
 
 ---
 
 ## 📜 Licence
 
-Distribué sous licence [MIT](LICENSE). Utilisez-le librement pour vos rapports.
-
-Créé par [antocreadev](https://github.com/antocreadev).
+[MIT](LICENSE). Créé par [antocreadev](https://github.com/antocreadev).

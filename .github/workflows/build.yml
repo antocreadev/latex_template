@@ -1,0 +1,47 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compile (LuaLaTeX + biber), lint, word count
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compile with LuaLaTeX + biber (latexmk reads .latexmkrc)
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          latexmk_use_lualatex: true
+          # bib2gls (chemin avancé) a besoin de Java ; inoffensif par défaut.
+          extra_system_packages: "openjdk17-jre-headless"
+
+      - name: ChkTeX lint (rapport, non bloquant)
+        uses: xu-cheng/texlive-action@v4
+        with:
+          scheme: full
+          run: chktex -q -n1 -n8 -n13 -n17 -n24 -n26 -n36 main.tex || true
+
+      - name: Word count
+        uses: xu-cheng/texlive-action@v4
+        with:
+          scheme: full
+          run: |
+            echo "## Word count" >> "$GITHUB_STEP_SUMMARY"
+            texcount -inc -sum -q -1 main.tex | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.repository.name }}-pdf
+          path: main.pdf
+          if-no-files-found: error

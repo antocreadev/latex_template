@@ -1,0 +1,32 @@
+% =====================================================================
+%  config/theorems.tex — Environnements de théorèmes BILINGUES
+% ---------------------------------------------------------------------
+%  Compteur partagé, numéroté par chapitre (Théorème 3.1, Lemme 3.2…).
+%  Les libellés basculent FR/EN selon \TemplateLang (via \lang).
+% =====================================================================
+
+\declaretheoremstyle[
+  headfont=\bfseries, bodyfont=\itshape,
+  spaceabove=6pt, spacebelow=6pt,
+]{thmplain}
+
+\declaretheoremstyle[
+  headfont=\bfseries, bodyfont=\normalfont,
+  spaceabove=6pt, spacebelow=6pt,
+]{thmdef}
+
+% --- Compteur maître : numéroté dans le chapitre ---
+\declaretheorem[style=thmplain, name={\lang{Théorème}{Theorem}},
+  numberwithin=chapter]{theorem}
+
+% --- Frères : PARTAGENT le compteur de « theorem » ---
+\declaretheorem[style=thmplain, name={\lang{Lemme}{Lemma}},          sibling=theorem]{lemma}
+\declaretheorem[style=thmplain, name={\lang{Proposition}{Proposition}},sibling=theorem]{proposition}
+\declaretheorem[style=thmplain, name={\lang{Corollaire}{Corollary}}, sibling=theorem]{corollary}
+
+\declaretheorem[style=thmdef, name={\lang{Définition}{Definition}},  sibling=theorem]{definition}
+\declaretheorem[style=thmdef, name={\lang{Remarque}{Remark}},        sibling=theorem]{remark}
+\declaretheorem[style=thmdef, name={\lang{Exemple}{Example}},        sibling=theorem]{example}
+
+% --- En-tête de démonstration bilingue ---
+\renewcommand{\proofname}{\lang{Démonstration}{Proof}}

@@ -1,0 +1,13 @@
+# =====================================================================
+#  .chktexrc — Analyse statique LaTeX
+# ---------------------------------------------------------------------
+#  Ne pas analyser les arguments des commandes de référence/citation/glossaire
+#  (évite de faux positifs sur les clés et labels).
+#  La suppression de numéros d'avertissement se fait via les options -n
+#  (voir Makefile / .vscode / CI), p. ex. -n1 -n8 -n13 -n17 -n36.
+# =====================================================================
+
+WipeArg { \cite [] {} \autocite [] {} \textcite [] {} \parencite [] {} }
+WipeArg { \gls [] {} \Gls [] {} \glspl [] {} \glssymbol {} \acrshort {} \acrlong {} }
+WipeArg { \label {} \ref {} \cref {} \Cref {} \autoref {} \eqref {} \vref {} }
+WipeArg { \lang {} {} }

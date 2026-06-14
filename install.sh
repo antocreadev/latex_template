@@ -2,91 +2,77 @@
 # =====================================================================
 #  install.sh — Installe tout le nécessaire pour compiler le template.
 #  Usage :  ./install.sh
-#  (vous demandera votre mot de passe : l'installation de TeX requiert sudo)
+#  macOS  : via Homebrew (texlive + biber), AUCUN mot de passe requis.
+#  Linux  : via apt / dnf / pacman (sudo requis pour ces gestionnaires).
 # =====================================================================
 set -euo pipefail
 
-BLUE='\033[1;34m'; GREEN='\033[1;32m'; YELLOW='\033[1;33m'; RED='\033[1;31m'; NC='\033[0m'
-info()  { echo -e "${BLUE}▶${NC} $*"; }
-ok()    { echo -e "${GREEN}✓${NC} $*"; }
-warn()  { echo -e "${YELLOW}!${NC} $*"; }
-die()   { echo -e "${RED}✗ $*${NC}" >&2; exit 1; }
+B='\033[1;34m'; G='\033[1;32m'; Y='\033[1;33m'; R='\033[1;31m'; N='\033[0m'
+info(){ echo -e "${B}▶${N} $*"; }
+ok(){ echo -e "${G}✓${N} $*"; }
+warn(){ echo -e "${Y}!${N} $*"; }
+die(){ echo -e "${R}✗ $*${N}" >&2; exit 1; }
 
-# Paquets TeX Live nécessaires à ce template
-TLMGR_PACKAGES="latexmk lm lm-math cm-super babel-french hyphen-french \
-titlesec fancyhdr geometry listings pgf xcolor hyperref graphics tools \
-infwarerr kvoptions etoolbox"
+need_lua=true   # le template utilise LuaLaTeX par défaut
 
 install_macos() {
-  info "Système détecté : macOS"
-
-  # 1) Homebrew
-  if ! command -v brew >/dev/null 2>&1; then
-    die "Homebrew est requis. Installez-le depuis https://brew.sh puis relancez."
-  fi
+  info "Système : macOS"
+  command -v brew >/dev/null 2>&1 || die "Homebrew requis (https://brew.sh)."
   ok "Homebrew présent"
 
-  # 2) BasicTeX
-  if ! [ -x /Library/TeX/texbin/tlmgr ] && ! command -v tlmgr >/dev/null 2>&1; then
-    info "Installation de BasicTeX (≈ 100 Mo, peut demander votre mot de passe)…"
-    brew install --cask basictex
+  if ! command -v pdflatex >/dev/null 2>&1 && ! [ -x /opt/homebrew/bin/pdflatex ]; then
+    info "Installation de TeX Live (Homebrew, sans sudo, gros téléchargement)…"
+    brew install texlive
   else
-    ok "TeX Live (BasicTeX) déjà installé"
+    ok "TeX Live déjà présent"
   fi
 
-  # Rendre les binaires TeX disponibles dans ce script
-  export PATH="/Library/TeX/texbin:$PATH"
-  command -v tlmgr >/dev/null 2>&1 || die "tlmgr introuvable après installation."
-
-  # 3) Paquets
-  info "Mise à jour de tlmgr…"
-  sudo tlmgr update --self || warn "Échec de la mise à jour de tlmgr (on continue)."
-  info "Installation des paquets LaTeX requis…"
-  sudo tlmgr install $TLMGR_PACKAGES || warn "Certains paquets étaient déjà installés."
-
-  ok "Dépendances LaTeX installées."
-  echo
-  warn "Astuce : ajoutez TeX à votre PATH de façon permanente si besoin :"
-  echo '       echo '"'"'export PATH="/Library/TeX/texbin:$PATH"'"'"' >> ~/.zprofile'
+  export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+  if ! command -v biber >/dev/null 2>&1; then
+    info "Installation de biber…"
+    brew install biber
+  else
+    ok "biber déjà présent"
+  fi
 }
 
 install_linux() {
-  info "Système détecté : Linux"
+  info "Système : Linux"
   if command -v apt-get >/dev/null 2>&1; then
-    info "Installation via apt (sudo requis)…"
+    info "Installation via apt (sudo)…"
     sudo apt-get update
-    sudo apt-get install -y texlive-latex-recommended texlive-latex-extra \
-      texlive-fonts-recommended texlive-lang-french latexmk
+    sudo apt-get install -y texlive-full biber latexmk
   elif command -v dnf >/dev/null 2>&1; then
-    info "Installation via dnf (sudo requis)…"
-    sudo dnf install -y texlive-scheme-medium texlive-babel-french latexmk
+    info "Installation via dnf (sudo)…"
+    sudo dnf install -y texlive-scheme-full biber latexmk
   elif command -v pacman >/dev/null 2>&1; then
-    info "Installation via pacman (sudo requis)…"
-    sudo pacman -S --needed --noconfirm texlive-basic texlive-latex \
-      texlive-latexextra texlive-fontsrecommended texlive-langfrench
+    info "Installation via pacman (sudo)…"
+    sudo pacman -S --needed --noconfirm texlive-meta texlive-bin biber
   else
-    die "Gestionnaire de paquets non reconnu. Installez TeX Live + latexmk manuellement."
+    die "Gestionnaire de paquets non reconnu. Installez TeX Live + biber manuellement."
   fi
-  ok "Dépendances LaTeX installées."
 }
 
-# --- Détection de l'OS -------------------------------------------------
 case "$(uname -s)" in
   Darwin) install_macos ;;
   Linux)  install_linux ;;
-  *)      die "OS non supporté : $(uname -s). Installez TeX Live + latexmk manuellement." ;;
+  *)      die "OS non supporté : $(uname -s)." ;;
 esac
 
-# --- Test de compilation ----------------------------------------------
-export PATH="/Library/TeX/texbin:$PATH"
+# --- Vérifications ---
+export PATH="/opt/homebrew/bin:/usr/local/bin:/Library/TeX/texbin:$PATH"
+for tool in lualatex pdflatex biber latexmk; do
+  command -v "$tool" >/dev/null 2>&1 && ok "$tool : $(command -v $tool)" || warn "$tool introuvable dans le PATH"
+done
+
+# --- Compilation de test ---
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 if command -v latexmk >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/main.tex" ]; then
-  echo
-  info "Compilation de test du template…"
-  if ( cd "$SCRIPT_DIR" && latexmk -pdf -interaction=nonstopmode main.tex >/dev/null 2>&1 ); then
+  echo; info "Compilation de test (LuaLaTeX + biber)…"
+  if ( cd "$SCRIPT_DIR" && latexmk -interaction=nonstopmode main.tex >/dev/null 2>&1 ); then
     ok "Compilation réussie → main.pdf"
-    echo -e "${GREEN}🎉 Tout fonctionne ! Lancez 'make' pour recompiler.${NC}"
+    echo -e "${G}🎉 Tout fonctionne. Lancez 'make' pour recompiler.${N}"
   else
-    warn "La compilation de test a échoué. Lancez 'make' pour voir les erreurs détaillées."
+    warn "La compilation de test a échoué. Lancez 'make' pour voir les erreurs."
   fi
 fi

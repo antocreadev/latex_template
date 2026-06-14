@@ -1,0 +1,25 @@
+# =====================================================================
+#  .latexindent.yaml — Règles de formatage
+# =====================================================================
+defaultIndent: "  "          # deux espaces
+
+# Pas de fichiers .bak / indent.log qui polluent l'arbre
+onlyOneBackUp: 1
+maxNumberOfBackUps: 0
+cycleThroughBackUps: 0
+logFilePreferences:
+  showEveryYamlRead: 0
+
+# Environnements à laisser intacts (verbatim / code / tableaux complexes)
+verbatimEnvironments:
+  verbatim: 1
+  lstlisting: 1
+  minted: 1
+  Verbatim: 1
+
+# Ne pas reflouer les paragraphes (diffs git propres)
+modifyLineBreaks:
+  textWrapOptions:
+    columns: 0
+  oneSentencePerLine:
+    manipulateSentences: 0

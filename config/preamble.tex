@@ -1,0 +1,220 @@
+% =====================================================================
+%  config/preamble.tex — Chargement des paquets (ORDRE IMPORTANT)
+% ---------------------------------------------------------------------
+%  Ne modifiez ce fichier que si vous savez ce que vous faites.
+%  Les réglages utilisateur sont dans config/settings.tex.
+% =====================================================================
+\usepackage{iftex}
+\usepackage{etoolbox}
+
+% --- Drapeau de langue (dérivé de \TemplateLang) ----------------------
+\newtoggle{langfrench}
+\ifdefstring{\TemplateLang}{french}{\toggletrue{langfrench}}{\togglefalse{langfrench}}
+% Helper : \lang{texte FR}{texte EN}
+\newcommand{\lang}[2]{\iftoggle{langfrench}{#1}{#2}}
+
+% =====================================================================
+%  0. NOYAU MATHÉMATIQUE (AVANT les polices math : requis par newtx/unicode-math)
+% =====================================================================
+\usepackage{mathtools}   % superset d'amsmath (à préférer)
+\usepackage{amsthm}      % chargé AVANT newtxmath (évite le conflit \openbox)
+\usepackage{thmtools}
+
+% =====================================================================
+%  1. POLICES (dépend du moteur ET de \TemplateFont)
+% =====================================================================
+\ifdefstring{\TemplateFont}{libertinus}{%
+  \ifPDFTeX
+    \usepackage[T1]{fontenc}%
+    \usepackage[utf8]{inputenc}%
+    \usepackage{textcomp}%
+    \usepackage[mono=false]{libertinus}%      texte + sans (Libertinus)
+    \usepackage[libertine,vvarbb]{newtxmath}%  math assorti
+    \usepackage{inconsolata}%                  machine à écrire
+  \else
+    \usepackage{fontspec}%
+    \usepackage{unicode-math}%
+    \usepackage[mono=true]{libertinus-otf}%    texte+sans+mono+math Unicode
+  \fi
+}{%
+  % --- lmodern (repli universel) ---
+  \ifPDFTeX
+    \usepackage[T1]{fontenc}%
+    \usepackage[utf8]{inputenc}%
+    \usepackage{textcomp}%
+    \usepackage{lmodern}%
+    \usepackage{amssymb}%   (newtxmath fournit déjà amssymb ; ici lmodern en a besoin)
+  \else
+    \usepackage{fontspec}%
+    \usepackage{unicode-math}%
+    \setmainfont{Latin Modern Roman}%
+    \setsansfont{Latin Modern Sans}%
+    \setmonofont{Latin Modern Mono}%
+    \setmathfont{Latin Modern Math}%
+  \fi
+}
+
+% =====================================================================
+%  2. MICROTYPOGRAPHIE (après les polices)
+% =====================================================================
+\ifPDFTeX
+  \usepackage[protrusion=true,expansion=true,factor=1100,final]{microtype}
+\else
+  \usepackage[protrusion=true,expansion=false,final]{microtype}
+\fi
+
+% =====================================================================
+%  3. LANGUE & CITATIONS
+% =====================================================================
+\iftoggle{langfrench}{%
+  % LuaLaTeX/XeLaTeX (moteur par défaut) : typographie française complète
+  % (espaces fines automatiques avant : ; ! ?) ET cleveref opérationnel.
+  % pdfLaTeX : babel-french rend « : » actif, ce qui casse cleveref sur les
+  % labels contenant « : » ; on désactive donc les shorthands sous pdfLaTeX.
+  \ifPDFTeX
+    \usepackage[english,main=french,shorthands=off]{babel}%
+  \else
+    \usepackage[english,main=french]{babel}%
+  \fi
+}{%
+  \usepackage[french,main=english]{babel}%
+}
+\usepackage[autostyle=true,french=guillemets]{csquotes}
+
+% =====================================================================
+%  4. UNITÉS (siunitx — après les polices)
+% =====================================================================
+\usepackage{siunitx}
+\sisetup{detect-all=true}
+
+% =====================================================================
+%  5. COULEURS, GRAPHIQUES, FLOTTANTS
+% =====================================================================
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{\AccentColorHTML}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{booktabs}
+\usepackage{tabularray}
+\UseTblrLibrary{booktabs}
+\usepackage{tabularx}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{pdflscape}
+
+% Légendes (KOMA) : étiquette en gras, corps un peu plus petit
+\setkomafont{caption}{\small}
+\setkomafont{captionlabel}{\bfseries}
+\setcapindent{0pt}
+
+% =====================================================================
+%  6. CODE SOURCE  (listings : zéro dépendance ; voir README pour minted)
+% =====================================================================
+\usepackage{listings}
+\usepackage{listingsutf8}
+\lstset{
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{accent}\bfseries,
+  commentstyle=\itshape\color{black!55},
+  stringstyle=\color{black!70},
+  numbers=left, numberstyle=\tiny\color{black!50}, numbersep=8pt,
+  frame=single, rulecolor=\color{black!25},
+  breaklines=true, showstringspaces=false,
+  tabsize=2, captionpos=b, columns=fullflexible,
+  inputencoding=utf8, extendedchars=true,
+}
+
+% =====================================================================
+%  7. INTERLIGNE
+% =====================================================================
+\usepackage{setspace}
+\onehalfspacing
+\setkomafont{caption}{\setstretch{1.0}\small}
+\addtokomafont{footnote}{\setstretch{1.0}}
+
+% =====================================================================
+%  8. BIBLIOGRAPHIE (biblatex + biber) — style ALPHABÉTIQUE par défaut
+% ---------------------------------------------------------------------
+%  Pour changer de style : commentez ce bloc, décommentez-en un autre
+%  (voir bib/STYLES.md). Recompilez ensuite avec biber (make pdf).
+% =====================================================================
+\usepackage[backend=biber,style=alphabetic,
+  sorting=anyt,sortcites=true,backref=true,hyperref=true,
+  giveninits=true,uniquename=init,uniquelist=false,
+  maxbibnames=99,maxcitenames=2,labelalpha=true,
+  isbn=false,doi=true,url=false,eprint=false,
+  abbreviate=true,date=year,autolang=hyphen]{biblatex}
+
+% =====================================================================
+%  9. HYPERLIENS & SIGNETS
+% =====================================================================
+\ifdefstring{\ColoredLinks}{true}{%
+  \usepackage[unicode,colorlinks=true,
+    linkcolor=accent,citecolor=accent,urlcolor=accent,
+    filecolor=accent]{hyperref}%
+}{%
+  \usepackage[unicode,hidelinks]{hyperref}%
+}
+\usepackage{bookmark}
+\hypersetup{
+  pdftitle={\DocTitle},
+  pdfauthor={\DocAuthor},
+  pdfsubject={\DocType},
+  pdfkeywords={\iftoggle{langfrench}{\DocKeywordsFR}{\DocKeywordsEN}},
+  bookmarksnumbered=true, bookmarksopen=true,
+}
+
+% =====================================================================
+%  10. GLOSSAIRE / ACRONYMES / SYMBOLES (glossaires-extra, après hyperref)
+% ---------------------------------------------------------------------
+%  Méthode « noidx » : tri 100 % LaTeX, AUCUN outil externe requis.
+%  Voir glossary/README pour passer à bib2gls (plus rapide, recommandé
+%  pour les très gros glossaires).
+% =====================================================================
+\usepackage[acronym,symbols]{glossaries-extra}
+\setabbreviationstyle[acronym]{long-short}
+\makenoidxglossaries
+
+% =====================================================================
+%  11. RÉFÉRENCES CROISÉES — varioref puis cleveref EN DERNIER
+% =====================================================================
+\usepackage[nospace]{varioref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+% =====================================================================
+%  12. EN-TÊTES & PIEDS DE PAGE (scrlayer-scrpage, natif KOMA)
+% =====================================================================
+\usepackage[automark,headsepline=0.4pt,markcase=upper]{scrlayer-scrpage}
+\clearpairofpagestyles
+\automark[section]{chapter}
+\ohead{\headmark}
+\ofoot[\pagemark]{\pagemark}
+\setkomafont{pagehead}{\normalfont\sffamily\small}
+\setkomafont{pagefoot}{\normalfont\sffamily\small}
+\renewcommand*{\pnumfont}{\normalfont\sffamily}
+
+% =====================================================================
+%  13. DIVERS
+% =====================================================================
+\usepackage{todonotes}    % \todo{...}, \missingfigure{...}
+
+% Réoptimise l'aire de texte une fois la police chargée
+\recalctypearea
+
+% =====================================================================
+%  14. LIBELLÉS BILINGUES (titres des listes, dérivés de la langue)
+% =====================================================================
+\newcommand{\glsAcronymsTitle}{\lang{Liste des acronymes}{List of Acronyms}}
+\newcommand{\glsSymbolsTitle}{\lang{Liste des symboles}{List of Symbols}}
+\newcommand{\glsGlossaryTitle}{\lang{Glossaire}{Glossary}}
+\newcommand{\bibTitle}{\lang{Bibliographie}{References}}
+
+% Noms cleveref bilingues pour les théorèmes (déclarés après cleveref)
+\crefname{theorem}{\lang{théorème}{theorem}}{\lang{théorèmes}{theorems}}
+\Crefname{theorem}{\lang{Théorème}{Theorem}}{\lang{Théorèmes}{Theorems}}
+\crefname{definition}{\lang{définition}{definition}}{\lang{définitions}{definitions}}
+\Crefname{definition}{\lang{Définition}{Definition}}{\lang{Définitions}{Definitions}}

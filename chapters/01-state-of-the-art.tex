@@ -1,0 +1,45 @@
+% =====================================================================
+%  chapters/01-state-of-the-art.tex
+% =====================================================================
+\chapter{État de l'art}
+\label{chap:sota}
+
+% Démonstration : citations, figure, tableau, références croisées.
+
+\section{Travaux fondateurs}
+\textcite{knuth:1997:taocp} a posé des bases durables. Des approches plus
+récentes \autocite{rossi:2025:graph,dupont:2024:deep} ont étendu ces idées,
+souvent à partir d'une simple \gls{wireframe} conceptuelle.
+
+% --- Exemple de figure (remplacez l'image) ---
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.28\textwidth]{logo-universite.png}
+  \caption{Exemple de figure. Référez-vous-y avec \cref{fig:exemple}.}
+  \label{fig:exemple}
+\end{figure}
+
+Comme l'illustre la \cref{fig:exemple}, [commentaire].
+
+\section{Comparaison des approches}
+
+% --- Exemple de tableau (booktabs : pas de filets verticaux) ---
+\begin{table}[t]
+  \centering
+  \caption{Comparaison synthétique des approches.}
+  \label{tab:comparaison}
+  \begin{tabular}{lcc}
+    \toprule
+    \lang{Approche}{Approach} & \lang{Précision}{Accuracy} & \lang{Coût}{Cost} \\
+    \midrule
+    \lang{Méthode A}{Method A} & \SI{92}{\percent} & \lang{faible}{low}   \\
+    \lang{Méthode B}{Method B} & \SI{95}{\percent} & \lang{moyen}{medium} \\
+    \lang{Méthode C}{Method C} & \SI{97}{\percent} & \lang{élevé}{high}   \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Le \cref{tab:comparaison} résume les compromis. [Analyse critique.]
+
+\section{Positionnement}
+[Expliquez en quoi votre travail se distingue de l'état de l'art.]

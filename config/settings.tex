@@ -1,0 +1,75 @@
+% =====================================================================
+%  config/settings.tex — LE SEUL FICHIER QUE VOUS DEVEZ ÉDITER
+% ---------------------------------------------------------------------
+%  Réglez ici : langue, police, couleurs, et toutes les métadonnées
+%  (titre, auteur, université, jury, dates, mots-clés…).
+% =====================================================================
+
+% =====================================================================
+%  1. LANGUE PRINCIPALE          (french | english)
+% ---------------------------------------------------------------------
+%  Pilote : babel, csquotes, légendes, libellés de théorèmes, titres des
+%  listes (acronymes, symboles, glossaire, bibliographie).
+% =====================================================================
+\newcommand{\TemplateLang}{french}
+
+% =====================================================================
+%  2. POLICE                     (libertinus | lmodern)
+% ---------------------------------------------------------------------
+%  libertinus : élégante, look « grande école » (recommandée, avec math).
+%  lmodern    : Latin Modern, universelle et infaillible (mettez 12pt).
+% =====================================================================
+\newcommand{\TemplateFont}{libertinus}
+
+% =====================================================================
+%  3. COULEUR D'ACCENT  (titres, liens, filets) — code hexadécimal
+% =====================================================================
+\newcommand{\AccentColorHTML}{1F4E79}   % bleu nuit académique
+
+% Liens : true = liens colorés (écran) ; false = liens noirs (impression)
+\newcommand{\ColoredLinks}{true}
+
+% =====================================================================
+%  4. MÉTADONNÉES DU DOCUMENT
+% ---------------------------------------------------------------------
+%  Remplacez le contenu entre accolades. Laissez vides celles qui ne
+%  s'appliquent pas à votre type de document (article, mémoire, thèse…).
+% =====================================================================
+\newcommand{\DocTitle}{Titre du document académique}
+\newcommand{\DocSubtitle}{Sous-titre ou problématique de recherche}
+\newcommand{\DocAuthor}{Prénom NOM}
+
+% Type / diplôme (laissez vide si non pertinent)
+\newcommand{\DocType}{Thèse de doctorat}            % ou : Mémoire, Article, Rapport…
+\newcommand{\DocDegree}{Docteur en Informatique}    % diplôme visé
+\newcommand{\DocField}{Informatique}                % discipline / spécialité
+
+% Institution
+\newcommand{\DocUniversity}{Università di Corsica Pasquale Paoli}
+\newcommand{\DocFaculty}{Faculté des Sciences et Techniques}
+\newcommand{\DocLab}{Laboratoire / UMR (le cas échéant)}
+\newcommand{\DocAddress}{Campus Grimaldi, BP 52, 20250 Corte, France}
+\newcommand{\DocLogo}{figures/logo-universite.png}
+
+% Dates
+\newcommand{\DocDate}{\today}
+\newcommand{\DocDefenseDate}{JJ mois AAAA}          % date de soutenance
+
+% Encadrement & jury
+\newcommand{\DocSupervisor}{Prénom NOM, directeur}
+\newcommand{\DocCosupervisor}{Prénom NOM, co-encadrant}
+% Membres du jury : séparés par \\ dans un tabular (voir titlepage.tex)
+\newcommand{\DocJury}{%
+  M.\,/\,Mme \textsc{Nom} & Rapporteur·rice, Université~X \\
+  M.\,/\,Mme \textsc{Nom} & Rapporteur·rice, Université~Y \\
+  M.\,/\,Mme \textsc{Nom} & Examinateur·rice, Université~Z \\
+  M.\,/\,Mme \textsc{Nom} & Directeur·rice de thèse \\
+}
+
+% Mots-clés (les deux langues)
+\newcommand{\DocKeywordsFR}{premier mot-clé, deuxième, troisième, quatrième}
+\newcommand{\DocKeywordsEN}{first keyword, second, third, fourth}
+
+% Licence (affichée dans la page d'imprint)
+\newcommand{\DocLicense}{Creative Commons BY-NC-SA 4.0}
+\newcommand{\DocVersion}{v1.0}

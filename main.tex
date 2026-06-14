@@ -1,114 +1,101 @@
 % =====================================================================
-%  Template de rapport de stage — LaTeX
-%  Università di Corsica Pasquale Paoli
+%  main.tex — Master file
+%  Modèle académique LaTeX — state of the art (KOMA-Script scrbook,
+%  biblatex/biber, bilingue FR/EN, glossaires, théorèmes, PDF accessible).
 % ---------------------------------------------------------------------
 %  Compilation :  make            (ou)  latexmk -pdf main.tex
-%  À personnaliser :  config.tex  +  les fichiers de Includes/
+%  Documentation : voir README.md  +  config/settings.tex pour TOUT régler.
 % =====================================================================
-\documentclass[12pt,a4paper]{report}
 
-% --- Encodage & langue ------------------------------------------------
-% Compatible pdfLaTeX (chaîne par défaut) ET XeLaTeX/LuaLaTeX/Tectonic.
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[utf8]{inputenc}
-  \usepackage[T1]{fontenc}
-  \usepackage{lmodern}
-\else
-  \usepackage{fontspec}   % Unicode natif (XeLaTeX / LuaLaTeX)
-\fi
-\usepackage[french]{babel}
+% --- (OPT-IN) Métadonnées PDF modernes : PDF/A archivage + balisage (tagging)
+%     Décommentez UNIQUEMENT avec une TeX Live ≥ 2024 récente (LuaLaTeX
+%     recommandé). Incompatible avec d'anciens noyaux / Tectonic.
+%     'lang' doit refléter la langue principale (fr-FR ou en-US).
+% \DocumentMetadata{lang=fr-FR, pdfstandard=A-2b, pdfversion=2.0, tagging=on}
 
-% --- Mise en page -----------------------------------------------------
-\usepackage{geometry}
-\geometry{a4paper, left=20mm, right=20mm, headheight=2cm,
-          top=3cm, bottom=3cm, footskip=1.5cm}
+\documentclass[
+  paper=a4,            % format ; letterpaper pour les US
+  fontsize=11pt,       % 11pt (Libertinus) — passez à 12pt avec Latin Modern
+  twoside=true,        % recto-verso (impression reliée) ; false pour PDF-écran
+  open=right,          % les chapitres commencent sur une page de droite
+  BCOR=8mm,            % correction de reliure (marge intérieure) ; 0mm si PDF seul
+  DIV=calc,            % aire de texte optimisée typographiquement par KOMA
+  numbers=noenddot,    % « 1.2.3 » sans point final
+  captions=tableheading,% légendes AU-DESSUS des tableaux, EN-DESSOUS des figures
+  listof=totoc,        % listes des figures/tableaux dans la table des matières
+  bibliography=totoc,  % bibliographie dans la table des matières
+  cleardoublepage=plain,% pages blanches paires en style « plain »
+  parskip=never,       % paragraphes indentés, sans interligne (look « livre »)
+  headings=normal,
+]{scrbook}
 
-% --- Graphismes & couleurs --------------------------------------------
-\usepackage{graphicx}
-\usepackage{xcolor}
-\usepackage{tikz}
-\usetikzlibrary{calc, shapes, arrows}
+% --- Configuration (tout ce que vous éditez se trouve ici) ------------
+\input{config/settings}    % langue, police, couleurs, métadonnées du document
+\input{config/preamble}    % chargement des paquets (ordre maîtrisé)
+\input{config/commands}    % macros sémantiques, opérateurs mathématiques
+\input{config/theorems}    % environnements de théorèmes bilingues
 
-% --- En-têtes / titres ------------------------------------------------
-\usepackage{fancyhdr}
-\usepackage{titlesec}
-\usepackage{listings}
+% --- Entrées de glossaire / acronymes / symboles ----------------------
+\input{glossary/acronyms}
+\input{glossary/symbols}
+\input{glossary/terms}
 
-% --- Liens ------------------------------------------------------------
-\usepackage{hyperref}
+% --- Base bibliographique ---------------------------------------------
+\addbibresource{bib/references.bib}
 
-% --- Configuration utilisateur (toutes vos infos) ---------------------
-\input{config.tex}
-
-% --- Liens cliquables, colorés avec la couleur d'accent ---------------
-\hypersetup{
-  colorlinks=true,
-  linkcolor=accent,
-  filecolor=accent,
-  urlcolor=accent,
-  citecolor=accent,
-  pdftitle={\reportTitle},
-  pdfauthor={\studentName},
-}
-
-% --- Placeholder de logo (dessiné, aucun fichier requis) --------------
-% Utilisé tant que vous n'avez pas fourni de vrai logo d'entreprise.
-\newcommand{\placeholderLogo}[1]{%
-  \begin{tikzpicture}
-    \draw[accent, dashed, line width=0.6pt, rounded corners=4pt]
-      (0,0) rectangle (3.2,1.6);
-    \node[align=center, text=accent!80] at (1.6,0.8) {\footnotesize #1};
-  \end{tikzpicture}%
-}
-
-% --- Page blanche (utilitaire optionnel) ------------------------------
-\newcommand{\EmptyPage}{\newpage\null\thispagestyle{empty}\addtocounter{page}{-1}\newpage}
-
-% --- En-tête et pied de page ------------------------------------------
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\raisebox{-0.3cm}{\includegraphics[height=1.1cm]{\universityLogo}}}
-\fancyhead[C]{\small \reportKind\ --- \internshipDuration}
-\fancyhead[R]{\small \studentName}
-\fancyfoot[L]{\small \companyName}
-\fancyfoot[C]{\thepage}
-\fancyfoot[R]{\small \reportTitle}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
-\fancypagestyle{plain}{\pagestyle{fancy}}
-
+% =====================================================================
 \begin{document}
 
 % =====================================================================
-%  PAGE DE GARDE
+%  FRONT MATTER — pagination romaine (i, ii, iii…), chapitres non numérotés
 % =====================================================================
-\input{Includes/pageGarde}
+\frontmatter
 
-% =====================================================================
-%  PAGES LIMINAIRES
-% =====================================================================
-\include{Includes/nonPlagiat}
-\include{Includes/noteLecture}
-\include{Includes/remerciements}
-\include{Includes/synthese}
+\input{frontmatter/halftitle}      % faux-titre
+\input{frontmatter/titlepage}      % page de titre (jury, université, date)
+\input{frontmatter/imprint}        % copyright / licence / version
+\input{frontmatter/abstract-en}    % Abstract + keywords (EN)
+\input{frontmatter/abstract-fr}    % Résumé + mots-clés (FR)
+\input{frontmatter/dedication}     % dédicace
+\input{frontmatter/acknowledgements}% remerciements
+\input{frontmatter/declaration}    % déclaration d'originalité
 
-% --- Table des matières -----------------------------------------------
+\cleardoublepage
 \tableofcontents
-
-% =====================================================================
-%  CORPS DU RAPPORT
-% =====================================================================
-\include{Includes/introduction}
-\include{Includes/contexte}
-\include{Includes/realisation}
-\include{Includes/bilan}
-\include{Includes/conclusion}
-
-% =====================================================================
-%  ANNEXES
-% =====================================================================
 \listoffigures
-\include{Includes/webographie}
+\listoftables
+
+% Listes des acronymes / symboles (glossaries-extra, méthode « noidx »)
+\printnoidxglossary[type=\acronymtype, title=\glsAcronymsTitle, nonumberlist]
+\printnoidxglossary[type=symbols,      title=\glsSymbolsTitle,  nonumberlist]
+
+% =====================================================================
+%  MAIN MATTER — pagination arabe (1, 2, 3…), chapitres numérotés
+% =====================================================================
+\mainmatter
+
+\include{chapters/00-introduction}
+\include{chapters/01-state-of-the-art}
+\include{chapters/02-methodology}
+\include{chapters/99-conclusion}
+
+% =====================================================================
+%  APPENDICES
+% =====================================================================
+\appendix
+\include{backmatter/appendix-a}
+
+% =====================================================================
+%  BACK MATTER — chapitres non numérotés, pagination arabe continue
+% =====================================================================
+\backmatter
+
+% Glossaire des termes
+\printnoidxglossary[type=main, title=\glsGlossaryTitle]
+
+% Bibliographie
+\printbibliography[heading=bibintoc, title=\bibTitle]
+
+\input{backmatter/colophon}        % colophon (outils, polices, version)
 
 \end{document}
