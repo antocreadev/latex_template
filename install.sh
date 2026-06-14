@@ -34,6 +34,14 @@ install_macos() {
   else
     ok "biber déjà présent"
   fi
+
+  # latexindent (formatage `make fmt`) — embarque ses modules Perl
+  if ! command -v latexindent >/dev/null 2>&1; then
+    info "Installation de latexindent…"
+    brew install latexindent || warn "latexindent non installé (formatage optionnel)."
+  else
+    ok "latexindent déjà présent"
+  fi
 }
 
 install_linux() {

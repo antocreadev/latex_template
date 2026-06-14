@@ -8,6 +8,12 @@ Fondé sur les standards modernes : **KOMA-Script `scrbook`**, **biblatex + bibe
 **glossaires**, **théorèmes**, typographie **Libertinus**, compilation
 **LuaLaTeX**, et un **système agentic** (Claude Code) intégré.
 
+## 🖼️ Aperçu
+
+| Page de titre | Corps (maths, théorèmes, code) |
+| :-----------: | :----------------------------: |
+| <img src="docs/preview-titlepage.png" width="340" alt="Page de titre"> | <img src="docs/preview-body.png" width="340" alt="Page de contenu"> |
+
 ---
 
 ## ✨ Caractéristiques

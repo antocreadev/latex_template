@@ -48,8 +48,11 @@ lint:
 
 ## fmt : formatage latexindent (en place)
 fmt:
+	@command -v latexindent >/dev/null 2>&1 || { \
+	  echo "latexindent introuvable. macOS : brew install latexindent"; exit 1; }
 	latexindent -s -wd -l .latexindent.yaml -m $(MAIN).tex \
 	  $(wildcard config/*.tex chapters/*.tex frontmatter/*.tex backmatter/*.tex)
+	@find . -name '*.bak*' -delete
 
 ## view : ouvre le PDF (macOS)
 view: pdf

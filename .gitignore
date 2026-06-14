@@ -52,7 +52,8 @@
 *.snm
 *.vrb
 *.bak
-*.~
+*.bak[0-9]*
+*~
 _build*.log
 build/
 

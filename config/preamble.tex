@@ -183,7 +183,7 @@
 %  11. RÉFÉRENCES CROISÉES — varioref puis cleveref EN DERNIER
 % =====================================================================
 \usepackage[nospace]{varioref}
-\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage[noabbrev]{cleveref}   % \cref = minuscule (correct en français après un article) ; \Cref = capitale
 
 % =====================================================================
 %  12. EN-TÊTES & PIEDS DE PAGE (scrlayer-scrpage, natif KOMA)
@@ -213,7 +213,19 @@
 \newcommand{\glsGlossaryTitle}{\lang{Glossaire}{Glossary}}
 \newcommand{\bibTitle}{\lang{Bibliographie}{References}}
 
-% Noms cleveref bilingues pour les théorèmes (déclarés après cleveref)
+% Noms cleveref bilingues (déclarés après cleveref). \cref minuscule / \Cref capitale.
+\crefname{chapter}{\lang{chapitre}{chapter}}{\lang{chapitres}{chapters}}
+\Crefname{chapter}{\lang{Chapitre}{Chapter}}{\lang{Chapitres}{Chapters}}
+\crefname{section}{\lang{section}{section}}{\lang{sections}{sections}}
+\Crefname{section}{\lang{Section}{Section}}{\lang{Sections}{Sections}}
+\crefname{equation}{\lang{équation}{equation}}{\lang{équations}{equations}}
+\Crefname{equation}{\lang{Équation}{Equation}}{\lang{Équations}{Equations}}
+\crefname{figure}{\lang{figure}{figure}}{\lang{figures}{figures}}
+\Crefname{figure}{\lang{Figure}{Figure}}{\lang{Figures}{Figures}}
+\crefname{table}{\lang{tableau}{table}}{\lang{tableaux}{tables}}
+\Crefname{table}{\lang{Tableau}{Table}}{\lang{Tableaux}{Tables}}
+\crefname{lstlisting}{\lang{extrait}{listing}}{\lang{extraits}{listings}}
+\Crefname{lstlisting}{\lang{Extrait}{Listing}}{\lang{Extraits}{Listings}}
 \crefname{theorem}{\lang{théorème}{theorem}}{\lang{théorèmes}{theorems}}
 \Crefname{theorem}{\lang{Théorème}{Theorem}}{\lang{Théorèmes}{Theorems}}
 \crefname{definition}{\lang{définition}{definition}}{\lang{définitions}{definitions}}
